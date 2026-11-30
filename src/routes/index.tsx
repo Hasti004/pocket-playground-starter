@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Settings2, TreePine, Puzzle, Sparkles, LockKeyhole, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Settings2, TreePine, Puzzle, MapPin, LockKeyhole, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { games, levels, t, type Game, type Lang } from "@/lib/i18n";
 import { scenes } from "@/lib/scenes";
@@ -76,6 +76,7 @@ function Welcome({ lang, setLang, muted, setMuted, onSettings, onStart }: { lang
     </div></header>
     <div className="teaser-scene" aria-hidden="true">
       <img className="teaser-landscape" src={lion.img} alt="" />
+      <div className="welcome-edition"><span>GIR COLLECTION</span><span>01 — 04</span></div>
       <div className="teaser-puzzle">{Array.from({ length: 9 }, (_, i) => {
         const c = i % 3, r = Math.floor(i / 3);
         const path = piecePath(c, r, 100, 100, teaserEdges, 3, 3);
@@ -85,15 +86,14 @@ function Welcome({ lang, setLang, muted, setMuted, onSettings, onStart }: { lang
           <path d={path} className="piece-edge" />
         </svg>;
       })}</div>
-      <div className="teaser-caption"><span className="live-dot" />{lang === "gu" ? "ગીરમાં એક નવું સાહસ" : "A little adventure in Gir"}<Sparkles /></div>
+      <div className="teaser-caption"><span className="live-dot" /><span>{lion[lang]}</span><span className="teaser-caption-rule" /><span>01</span></div>
     </div>
     <section className="welcome-content">
-      <div className="location-label"><span />SASAN GIR, INDIA<span /></div>
-      <h1>{t.title.gu}</h1><h2>Gir Puzzle<span className="title-dot">.</span></h2>
+      <div className="location-label"><MapPin />SASAN GIR, INDIA<span /></div>
+      <div className="welcome-titles"><h1>{lang === "gu" ? t.title.gu : "Gir Puzzle"}<span className="title-dot">.</span></h1><h2>{lang === "gu" ? "Gir Puzzle" : t.title.gu}</h2></div>
       <p>{lang === "gu" ? "થોડું રમો. ઘણું શોધો." : "A little play. A wild discovery."}</p>
-      <LanguagePicker lang={lang} setLang={setLang} />
-      <Button variant="gold" size="kiosk" className="primary-command welcome-start" onClick={onStart}><Puzzle />{lang === "gu" ? "સાહસ શરૂ કરો" : "Let’s explore"}<ArrowRight /></Button>
-      <div className="welcome-footnote"><TreePine /><span>{lang === "gu" ? "ગીરનું વન્યજીવન · એક ચિત્ર, એક સાહસ" : "Gir wildlife · One picture, one adventure"}</span></div>
+      <Button variant="gold" size="kiosk" className="primary-command welcome-start" onClick={onStart}><span>{lang === "gu" ? "સાહસ શરૂ કરો" : "Let’s explore"}</span><ArrowRight /></Button>
+      <div className="welcome-bottom"><LanguagePicker lang={lang} setLang={setLang} /><div className="welcome-footnote"><TreePine /><span>GUJARAT<br />TOURISM</span></div></div>
     </section>
   </div>;
 }
