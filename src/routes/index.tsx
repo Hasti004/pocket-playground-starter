@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Settings2, TreePine, Puzzle, MapPin, LockKeyhole, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Settings2, TreePine, Puzzle, MapPin, Languages, LockKeyhole, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { games, levels, t, type Game, type Lang } from "@/lib/i18n";
 import { scenes } from "@/lib/scenes";
@@ -12,7 +12,7 @@ import { Jigsaw } from "@/components/game/Jigsaw";
 import { GridSwap } from "@/components/game/GridSwap";
 import { Missing } from "@/components/game/Missing";
 import { KioskModal } from "@/components/game/KioskModal";
-import { LanguagePicker, QuickSettings } from "@/components/game/QuickSettings";
+import { QuickSettings } from "@/components/game/QuickSettings";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -93,7 +93,7 @@ function Welcome({ lang, setLang, muted, setMuted, onSettings, onStart }: { lang
       <div className="welcome-titles"><h1>{lang === "gu" ? t.title.gu : "Gir Puzzle"}<span className="title-dot">.</span></h1><h2>{lang === "gu" ? "Gir Puzzle" : t.title.gu}</h2></div>
       <p>{lang === "gu" ? "થોડું રમો. ઘણું શોધો." : "A little play. A wild discovery."}</p>
       <Button variant="gold" size="kiosk" className="primary-command welcome-start" onClick={onStart}><span>{lang === "gu" ? "સાહસ શરૂ કરો" : "Let’s explore"}</span><ArrowRight /></Button>
-      <div className="welcome-bottom"><LanguagePicker lang={lang} setLang={setLang} /><div className="welcome-footnote"><TreePine /><span>GUJARAT<br />TOURISM</span></div></div>
+      <div className="welcome-bottom"><Button variant="glass" size="kiosk" className="welcome-language" onClick={() => setLang(lang === "gu" ? "en" : "gu")} aria-label={lang === "gu" ? "Change language to English" : "ભાષા ગુજરાતીમાં બદલો"} title={lang === "gu" ? "English" : "ગુજરાતી"}><Languages /><span>{lang === "gu" ? "ગુજરાતી" : "EN"}</span></Button><div className="welcome-footnote"><TreePine /><span>GUJARAT<br />TOURISM</span></div></div>
     </section>
   </div>;
 }

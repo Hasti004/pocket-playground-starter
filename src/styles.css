@@ -121,12 +121,14 @@
 .primary-command { width: 100%; min-height: 52px; font-size: 14px; justify-content: center; }
 .primary-command > svg:last-child { margin-left: auto; }
 .primary-command > svg:first-child:not(:last-child) { margin-right: auto; }
-.welcome-start { margin-top: 18px; justify-content: space-between; min-height: 54px; padding-inline: 18px; border-radius: 6px; }
+.welcome-header .icon-control { width: 36px; height: 36px; min-height: 36px; }
+.welcome-start { align-self: flex-start; width: auto; min-width: 178px; margin-top: 18px; justify-content: space-between; gap: 24px; min-height: 48px; padding: 12px 16px; border-radius: 6px; font-size: 13px; }
 .welcome-start > span { text-align: left; }
-.welcome-start > svg:last-child { width: 30px; height: 30px; padding: 6px; border-left: 1px solid color-mix(in oklch, var(--primary-foreground) 20%, transparent); border-radius: 0; }
+.welcome-start > svg:last-child { width: 18px; height: 18px; padding: 0; }
 .welcome-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; }
-.welcome-bottom .language-segment { padding: 3px; border-radius: 6px; }
-.welcome-bottom .language-segment .kiosk-button { min-height: 34px; font-size: 10px; padding: 6px 12px; }
+.welcome-language { position: relative; width: 80px; height: 32px; min-height: 32px; padding: 6px 9px; gap: 7px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.welcome-language::after { content: ""; position: absolute; inset: -6px 0; }
+.welcome-language svg { width: 14px; height: 14px; }
 .welcome-footnote { display: flex; align-items: center; gap: 5px; color: var(--muted-foreground); font-size: 7px; line-height: 1.5; }
 .welcome-footnote svg { width: 19px; height: 23px; color: var(--leaf); }
 .screen-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 12px; flex-shrink: 0; }
@@ -295,7 +297,6 @@
   .welcome-content > p { font-size: 10px; }
   .welcome-start { margin-top: 12px; min-height: 46px; }
   .welcome-bottom { padding-top: 10px; }
-  .welcome-bottom .language-segment .kiosk-button { min-height: 30px; padding: 5px 10px; }
   .teaser-caption { font-size: 9px; }
 
 }
@@ -322,10 +323,12 @@
   .language-segment .kiosk-button { min-height: 58px; padding: 12px 32px; font-size: 18px; }
   .primary-command { min-height: 84px; font-size: 23px; }
   .primary-command svg { width: 24px; height: 24px; }
-  .welcome-start { margin-top: 26px; padding-inline: 28px; }
-  .welcome-start > svg:last-child { width: 44px; height: 44px; padding: 9px; }
+  .welcome-header .icon-control { width: 56px; height: 56px; min-height: 56px; }
+  .welcome-start { min-height: 68px; min-width: 260px; margin-top: 26px; padding: 18px 24px; font-size: 20px; gap: 36px; }
+  .welcome-start > svg:last-child { width: 24px; height: 24px; }
   .welcome-bottom { padding-top: 24px; }
-  .welcome-bottom .language-segment .kiosk-button { min-height: 52px; padding: 10px 22px; font-size: 17px; }
+  .welcome-language { width: 112px; height: 44px; min-height: 44px; padding: 10px 14px; font-size: 15px; gap: 10px; }
+  .welcome-language svg { width: 18px; height: 18px; }
   .welcome-footnote { font-size: 11px; gap: 8px; }
   .welcome-footnote svg { width: 30px; height: 36px; }
   .screen-header { padding: 36px 40px 24px; }
