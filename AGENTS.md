@@ -34,3 +34,4 @@ use the editor.
 - Keep game controls and victory presentation in `GameShell`; retain the existing puzzle engines so visual changes do not fork gameplay.
 - Keep kiosk timing in the pure idle policy module with boundary tests; synthesize audio only after user interactions to support silent kiosks without media downloads.
 - Express the cinematic theme through semantic CSS tokens and shared Button variants so every screen uses consistent glass, contrast, and interaction states.
+- Choose puzzle pictures only through `pickScene` in `src/lib/scenes.ts` so shuffle rules stay in one tested place.

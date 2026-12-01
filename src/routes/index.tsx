@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Settings2, TreePine, Puzzle, MapPin, Languages, LockKeyhole, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { games, levels, t, type Game, type Lang } from "@/lib/i18n";
-import { scenes } from "@/lib/scenes";
+import { pickScene, scenes } from "@/lib/scenes";
 import { idlePhase } from "@/lib/idle";
 import { playFeedback } from "@/lib/audio";
 import { piecePath } from "@/lib/puzzle";
@@ -57,8 +57,8 @@ function App() {
     <main id="kiosk-frame" className="kiosk-frame" lang={lang} onClickCapture={() => playFeedback(muted)}>
       <div className="app-bg"><img src={lion.img} alt="" /></div>
       {screen.s === "welcome" && <Welcome lang={lang} setLang={setLang} muted={muted} setMuted={setMuted} onSettings={() => setSettings(true)} onStart={() => setScreen({ s: "hub" })} />}
-      {screen.s === "hub" && <Hub lang={lang} onSettings={() => setSettings(true)} onBack={() => setScreen({ s: "welcome" })} onPick={(game) => setScreen({ s: "play", game, scene: 0, level: 0 })} />}
-      {screen.s === "play" && <Play key={`${screen.game.id}-${screen.scene}-${screen.level}`} lang={lang} muted={muted} {...screen} onSettings={() => setSettings(true)} onBack={() => setScreen({ s: "hub" })} onNext={() => setScreen({ ...screen, scene: (screen.scene + 1) % scenes.length })} onChange={(scene, level) => setScreen({ ...screen, scene, level })} />}
+      {screen.s === "hub" && <Hub lang={lang} onSettings={() => setSettings(true)} onBack={() => setScreen({ s: "welcome" })} onPick={(game) => setScreen({ s: "play", game, scene: pickScene(-1), level: 0 })} />}
+      {screen.s === "play" && <Play key={`${screen.game.id}-${screen.scene}-${screen.level}`} lang={lang} muted={muted} {...screen} onSettings={() => setSettings(true)} onBack={() => setScreen({ s: "hub" })} onNext={() => setScreen({ ...screen, scene: pickScene(screen.scene) })} onChange={(scene, level) => setScreen({ ...screen, scene, level })} />}
       <QuickSettings open={settings} onOpenChange={setSettings} lang={lang} setLang={setLang} muted={muted} setMuted={setMuted} onHome={() => setScreen({ s: "welcome" })} />
       {remaining !== null && screen.s !== "welcome" && <div className="idle-banner" role="alert"><span>{lang === "gu" ? `${remaining} સેકન્ડમાં શરૂઆત પર…` : `Returning to welcome in ${remaining}s`}</span><Button variant="gold" size="kiosk" onClick={keepPlaying}>{lang === "gu" ? "રમતા રહો" : "Keep playing"}</Button></div>}
     </main>
@@ -76,7 +76,7 @@ function Welcome({ lang, setLang, muted, setMuted, onSettings, onStart }: { lang
     </div></header>
     <div className="teaser-scene" aria-hidden="true">
       <img className="teaser-landscape" src={lion.img} alt="" />
-      <div className="welcome-edition"><span>GIR COLLECTION</span><span>01 — 04</span></div>
+      <div className="welcome-edition"><span>GIR COLLECTION</span><span>01 — {String(scenes.length).padStart(2, "0")}</span></div>
       <div className="teaser-puzzle">{Array.from({ length: 9 }, (_, i) => {
         const c = i % 3, r = Math.floor(i / 3);
         const path = piecePath(c, r, 100, 100, teaserEdges, 3, 3);
